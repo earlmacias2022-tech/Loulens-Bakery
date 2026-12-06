@@ -3,9 +3,724 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Loulens Bakery</title>
+  <meta name="theme-color" content="#f7f3e9">
+  <meta name="description" content="Discover cakes and freshly baked treats from Loulens Bakeshop in Brgy. Damilag, Manolo Fortich. Message us on Facebook to ask about orders.">
+  <title>Loulens Bakeshop | Cakes & Baked Treats</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --cream: #f7f3e9;
+      --paper: #fffdf7;
+      --green: #344b2d;
+      --green-deep: #263b23;
+      --green-soft: #e7ecdf;
+      --ink: #282b22;
+      --muted: #6f7167;
+      --line: #e5e0d4;
+      --rose: #f2d9d0;
+      --sand: #eadfc9;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --shadow: 0 18px 50px rgba(52, 75, 45, .09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    body, button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    button, a { font: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #9caa7f;
+      outline-offset: 4px;
+    }
+    ::selection { background: #dce5ce; color: var(--green-deep); }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .announcement {
+      padding: 9px 16px;
+      background: var(--green);
+      color: #f8f5ec;
+      text-align: center;
+      font-size: .72rem;
+      letter-spacing: .09em;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 243, 233, .94);
+      border-bottom: 1px solid rgba(52, 75, 45, .1);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--green);
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #9aa78a;
+      border-radius: 50%;
+      font-family: var(--serif);
+      font-size: 1.15rem;
+    }
+    .brand-name {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .brand-caption {
+      display: block;
+      margin-top: 5px;
+      font-size: .58rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a {
+      color: #4f5549;
+      font-size: .83rem;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-action, .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 21px;
+      border: 1px solid var(--green);
+      border-radius: 4px;
+      background: var(--green);
+      color: white;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .nav-action:hover, .button:hover { background: var(--green-deep); transform: translateY(-2px); }
+    .button-light {
+      background: transparent;
+      color: var(--green);
+    }
+    .button-light:hover { background: var(--green-soft); color: var(--green-deep); }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--paper);
+      color: var(--green);
+      cursor: pointer;
+    }
+
+    .hero { padding: 58px 0 64px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      align-items: center;
+      gap: clamp(32px, 6vw, 76px);
+    }
+    .hero-copy { padding: 12px 0 20px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-size: .69rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: #8d9a7a; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 590px;
+      margin: 20px 0 20px;
+      color: var(--green-deep);
+      font-family: var(--serif);
+      font-size: clamp(3.1rem, 6.2vw, 5.7rem);
+      font-weight: 600;
+      letter-spacing: -.045em;
+      line-height: .99;
+    }
+    h1 em { color: #9a715a; font-style: normal; }
+    .hero-copy > p {
+      max-width: 440px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 36px;
+      color: #5d6654;
+      font-size: .76rem;
+      line-height: 1.5;
+    }
+    .hero-note svg { flex: 0 0 auto; }
+    .hero-art {
+      position: relative;
+      min-height: 470px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 48% 48% 4px 4px;
+      background: #e7e7d5;
+      box-shadow: var(--shadow);
+    }
+    .hero-art::before, .hero-art::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(52, 75, 45, .18);
+      border-radius: 50%;
+    }
+    .hero-art::before { width: 82%; aspect-ratio: 1; }
+    .hero-art::after { width: 68%; aspect-ratio: 1; }
+    .cake-illustration { position: relative; z-index: 1; width: min(76%, 440px); height: auto; filter: drop-shadow(0 20px 18px rgba(61, 65, 42, .15)); }
+    .photo-note {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      z-index: 2;
+      padding: 9px 12px;
+      border: 1px solid rgba(52, 75, 45, .16);
+      background: rgba(255, 253, 247, .9);
+      color: var(--green);
+      font-size: .66rem;
+      letter-spacing: .04em;
+    }
+    .hero-stamp {
+      position: absolute;
+      top: 35px;
+      left: 24px;
+      z-index: 2;
+      width: 88px;
+      height: 88px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(52, 75, 45, .35);
+      border-radius: 50%;
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: .78rem;
+      line-height: 1.3;
+      text-align: center;
+      transform: rotate(-10deg);
+    }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      padding: 23px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .value {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: var(--green);
+    }
+    .value svg { flex: 0 0 auto; }
+    .value strong { display: block; margin-bottom: 3px; font-family: var(--serif); font-size: .98rem; }
+    .value span { display: block; color: var(--muted); font-size: .72rem; line-height: 1.5; }
+
+    .section { padding: 88px 0; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      color: var(--green-deep);
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: -.035em;
+      line-height: 1.08;
+    }
+    .section-heading p { max-width: 380px; margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.7; }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: .75rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .product-card { min-width: 0; }
+    .product-photo {
+      position: relative;
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: var(--rose);
+    }
+    .product-card:nth-child(2) .product-photo { background: #e8dfd0; }
+    .product-card:nth-child(3) .product-photo { background: #dfe5d6; }
+    .product-photo svg { width: 64%; max-width: 210px; height: auto; }
+    .photo-label {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 7px 9px;
+      background: rgba(255, 253, 247, .88);
+      color: #62675b;
+      font-size: .62rem;
+      letter-spacing: .04em;
+    }
+    .product-info { padding: 17px 2px 0; }
+    .product-info h3 { margin: 0 0 7px; color: var(--green-deep); font-family: var(--serif); font-size: 1.25rem; }
+    .product-info p { min-height: 44px; margin: 0 0 13px; color: var(--muted); font-size: .78rem; line-height: 1.6; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .price-note { color: var(--green); font-size: .77rem; font-weight: 700; }
+    .small-order {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border: 1px solid var(--green);
+      background: transparent;
+      color: var(--green);
+      font-size: .7rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .small-order:hover { background: var(--green); color: white; }
+
+    .category-band { padding: 54px 0; background: var(--green); color: #f8f5ec; }
+    .category-band .section-heading { margin-bottom: 28px; }
+    .category-band .section-heading h2 { color: #fffdf7; }
+    .category-band .section-heading p { color: #d8dfd0; }
+    .category-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .category-item {
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      border: 1px solid rgba(255, 253, 247, .25);
+      color: #fffdf7;
+      text-decoration: none;
+      transition: background .2s ease;
+    }
+    .category-item:hover { background: rgba(255, 255, 255, .1); }
+    .category-item span { color: #d6ddce; font-size: .67rem; }
+    .category-item strong { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; }
+
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(32px, 7vw, 90px); }
+    .about-panel {
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      padding: 30px;
+      background: var(--sand);
+      text-align: center;
+    }
+    .about-seal {
+      width: 210px;
+      height: 210px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #9c8a6d;
+      border-radius: 50%;
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      line-height: 1.25;
+    }
+    .about-copy h2 { margin: 15px 0 18px; color: var(--green-deep); font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.08; }
+    .about-copy p { color: var(--muted); font-size: .9rem; line-height: 1.85; }
+    .about-copy .button { margin-top: 9px; }
+
+    .order-section { padding: 72px 0; background: #eee9dc; }
+    .order-panel {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 32px;
+    }
+    .order-panel h2 { max-width: 600px; margin: 0 0 10px; color: var(--green-deep); font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.25rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
+    .order-panel p { max-width: 600px; margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.7; }
+    .order-panel .button { min-width: 190px; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+    .contact-grid h2 { margin: 0 0 16px; color: var(--green-deep); font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight: 600; letter-spacing: -.035em; }
+    .contact-grid > div > p { max-width: 450px; color: var(--muted); font-size: .88rem; line-height: 1.8; }
+    .contact-details { display: grid; gap: 18px; }
+    .contact-row { display: grid; grid-template-columns: 42px 1fr; align-items: start; gap: 13px; }
+    .contact-icon { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--green); }
+    .contact-row strong { display: block; margin: 1px 0 4px; color: var(--green-deep); font-size: .79rem; }
+    .contact-row a, .contact-row span { color: var(--muted); font-size: .82rem; line-height: 1.6; text-decoration: none; }
+    .contact-row a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+    .map-card {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      align-items: start;
+      padding: 25px;
+      background: #dfe5d6;
+      color: var(--green-deep);
+    }
+    .map-card svg { margin-bottom: auto; }
+    .map-card strong { display: block; margin-bottom: 7px; font-family: var(--serif); font-size: 1.35rem; }
+    .map-card span { margin-bottom: 16px; color: #5d6654; font-size: .8rem; }
+
+    footer { padding: 28px 0; background: var(--green-deep); color: #f8f5ec; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    footer .brand { color: #fffdf7; }
+    footer .brand-mark { border-color: #aab69b; }
+    footer .brand-caption { color: #d6ddce; }
+    .footer-copy { color: #d6ddce; font-size: .68rem; text-align: right; line-height: 1.6; }
+
+    @media (max-width: 850px) {
+      .nav-links { gap: 18px; }
+      .nav-action { display: none; }
+      .hero-grid { grid-template-columns: 1fr 1fr; gap: 25px; }
+      .hero-art { min-height: 390px; }
+      .values { gap: 14px; }
+      .value { align-items: flex-start; }
+      .product-photo { min-height: 210px; }
+      .about-grid { gap: 36px; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 34px, 520px); }
+      .announcement { font-size: .62rem; }
+      .nav { min-height: 70px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 17px 17px;
+        border-bottom: 1px solid var(--line);
+        background: var(--cream);
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-links a { padding: 13px 4px; border-bottom: 1px solid var(--line); }
+      .hero { padding: 42px 0 45px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-copy { padding: 0; }
+      h1 { max-width: 480px; font-size: clamp(3.2rem, 14vw, 5rem); }
+      .hero-copy > p { font-size: .92rem; }
+      .hero-art { min-height: 350px; border-radius: 44% 44% 4px 4px; }
+      .values { grid-template-columns: 1fr; gap: 18px; padding: 22px 0; }
+      .value { align-items: center; }
+      .section { padding: 62px 0; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 12px; }
+      .section-heading .text-link { margin-top: 14px; }
+      .product-grid { grid-template-columns: 1fr; gap: 30px; }
+      .product-photo { min-height: 280px; }
+      .product-info p { min-height: 0; }
+      .category-list { grid-template-columns: 1fr 1fr; }
+      .category-item { min-height: 100px; padding: 14px; }
+      .category-item strong { font-size: 1.08rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-panel { min-height: 280px; }
+      .about-seal { width: 175px; height: 175px; font-size: 1.25rem; }
+      .order-panel { grid-template-columns: 1fr; }
+      .order-panel .button { justify-self: start; }
+      .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-copy { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Website in progress.</h1>
+  <div class="announcement">BAKED WITH CARE IN DAMILAG, MANOLO FORTICH</div>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Loulens Bakeshop home">
+        <span class="brand-mark">L</span>
+        <span><span class="brand-name">Loulens</span><span class="brand-caption">Bakeshop</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#favorites">Our Favorites</a>
+        <a href="#collections">Collections</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="nav-action" href="https://web.facebook.com/LoulensBakeshop/" target="_blank" rel="noopener noreferrer">Message to Order <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">A little sweetness goes a long way</span>
+          <h1>Make room for <em>something sweet.</em></h1>
+          <p>From celebration cakes to everyday baked treats, find something to share with the people who make your moments special.</p>
+          <div class="hero-actions">
+            <a class="button" href="#favorites">Explore our treats <span aria-hidden="true">→</span></a>
+            <a class="button button-light" href="https://web.facebook.com/LoulensBakeshop/" target="_blank" rel="noopener noreferrer">Order on Facebook</a>
+          </div>
+          <div class="hero-note">
+            <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10Z"/></svg>
+            <span>For birthdays, family gatherings, celebrations, and the little moments in between.</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Illustration placeholder for a Loulens Bakeshop cake photograph">
+          <span class="hero-stamp">Made with<br>care &<br>goodness</span>
+          <svg class="cake-illustration" viewBox="0 0 520 430" role="img" aria-label="Illustration of a decorated celebration cake">
+            <ellipse cx="260" cy="363" rx="205" ry="27" fill="#b4a98d" opacity=".35"/>
+            <path d="M77 320c0-13 82-28 183-28s183 15 183 28v19c0 13-82 28-183 28S77 352 77 339z" fill="#e7e1cb" stroke="#9e9a7e" stroke-width="3"/>
+            <ellipse cx="260" cy="320" rx="183" ry="28" fill="#fff8e8" stroke="#9e9a7e" stroke-width="3"/>
+            <path d="M120 167c0-18 63-33 140-33s140 15 140 33v143c0 21-63 38-140 38s-140-17-140-38z" fill="#d9e0c4" stroke="#8b9875" stroke-width="3"/>
+            <ellipse cx="260" cy="167" rx="140" ry="34" fill="#f9f0dc" stroke="#8b9875" stroke-width="3"/>
+            <path d="M120 183c24 15 53 20 78 18 25-2 37-15 61-15s40 17 64 17 49-9 77-22v27c-28 14-52 23-77 23s-41-17-64-17-36 13-61 15-54-3-78-18z" fill="#fff7e7"/>
+            <path d="M153 141c13-34 33-48 49-48 18 0 25 16 39 16 12 0 20-22 39-22 20 0 29 22 45 22 13 0 20-16 34-12 13 4 19 20 23 43-42-15-78-19-123-19s-76 6-106 20z" fill="#fff9ec" stroke="#8b9875" stroke-width="3"/>
+            <g fill="#a84e42"><circle cx="203" cy="105" r="13"/><circle cx="315" cy="98" r="14"/><circle cx="260" cy="78" r="12"/></g>
+            <g fill="#55724a"><path d="M197 91q-20-28-31-7 12 15 31 7M214 92q20-29 30-7-12 15-30 7M309 83q-17-26-29-7 10 15 29 7M323 83q18-25 29-6-12 14-29 6M253 63q-18-24-27-5 10 13 27 5M266 63q17-23 26-4-10 12-26 4"/></g>
+            <path d="M166 204c-7 20-7 32 4 37 11 4 18-6 16-21M239 215c-8 21-6 34 5 38 10 4 18-7 16-22M331 209c-7 18-6 31 5 35 10 4 17-7 15-20" fill="#fff7e7" stroke="#a9ad8c" stroke-width="2"/>
+            <path d="M93 347h334" stroke="#a7a084" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="photo-note">Bakery photo coming soon</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="What makes Loulens special">
+      <div class="values">
+        <div class="value">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10Z"/></svg>
+          <div><strong>Made with care</strong><span>A sweet choice for sharing and celebrating.</span></div>
+        </div>
+        <div class="value">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div><strong>For every occasion</strong><span>From simple treats to special celebrations.</span></div>
+        </div>
+        <div class="value">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 5-9 12-9 12S3 15 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><strong>Based in Damilag</strong><span>Find us in Manolo Fortich, Bukidnon.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="favorites">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">A taste of Loulens</span>
+          <h2>Find your next favorite.</h2>
+        </div>
+        <p>Take a look at the kinds of treats you can ask us about. Send a message for the current selection, sizes, and prices.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-photo">
+            <svg viewBox="0 0 220 180" role="img" aria-label="Decorated cake illustration">
+              <ellipse cx="110" cy="150" rx="84" ry="12" fill="#b79e88" opacity=".35"/>
+              <path d="M40 75h140v65c0 9-31 17-70 17s-70-8-70-17z" fill="#fff3df" stroke="#a77d65" stroke-width="2"/>
+              <ellipse cx="110" cy="75" rx="70" ry="20" fill="#f9e4d9" stroke="#a77d65" stroke-width="2"/>
+              <path d="M42 82q20 12 35 0t34 0 34 0 33 0" fill="none" stroke="#d88d86" stroke-width="7" stroke-linecap="round"/>
+              <g fill="#b84f4a"><circle cx="82" cy="55" r="10"/><circle cx="110" cy="48" r="11"/><circle cx="139" cy="57" r="10"/></g>
+              <g fill="#59764b"><path d="M79 47q-15-17-19-4 9 11 19 4M88 47q14-17 18-4-9 11-18 4M108 38q-13-17-17-4 8 10 17 4M116 38q13-16 17-3-8 10-17 3M137 48q-14-17-18-4 8 11 18 4"/></g>
+            </svg>
+            <span class="photo-label">Product photo coming soon</span>
+          </div>
+          <div class="product-info">
+            <h3>Cakes</h3>
+            <p>For birthdays, milestones, family gatherings, and celebrations.</p>
+            <div class="product-bottom"><span class="price-note">Ask for prices</span><a class="small-order" href="https://web.facebook.com/LoulensBakeshop/" target="_blank" rel="noopener noreferrer">Ask about cakes ↗</a></div>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-photo">
+            <svg viewBox="0 0 220 180" role="img" aria-label="Pastry illustration">
+              <ellipse cx="110" cy="145" rx="84" ry="13" fill="#a68e75" opacity=".28"/>
+              <path d="M39 116q-4-43 34-54 24-7 37 12 16-23 43-13 34 13 27 55z" fill="#c78a50" stroke="#96633e" stroke-width="2"/>
+              <path d="M50 108q17-26 38-25 15 0 24 19 11-22 33-19 18 2 28 25" fill="none" stroke="#f2d3a4" stroke-width="8" stroke-linecap="round"/>
+              <path d="M60 119h100" stroke="#f4dfbd" stroke-width="5" stroke-linecap="round"/>
+              <g fill="#fff1d6"><circle cx="83" cy="91" r="3"/><circle cx="110" cy="83" r="3"/><circle cx="137" cy="94" r="3"/></g>
+            </svg>
+            <span class="photo-label">Product photo coming soon</span>
+          </div>
+          <div class="product-info">
+            <h3>Pastries</h3>
+            <p>Sweet bites and baked favorites for snack time or sharing.</p>
+            <div class="product-bottom"><span class="price-note">Ask for prices</span><a class="small-order" href="https://web.facebook.com/LoulensBakeshop/" target="_blank" rel="noopener noreferrer">Ask about pastries ↗</a></div>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-photo">
+            <svg viewBox="0 0 220 180" role="img" aria-label="Fresh bread illustration">
+              <ellipse cx="110" cy="145" rx="82" ry="13" fill="#9d8c72" opacity=".25"/>
+              <path d="M38 127c-9-43 9-77 43-83 24-4 34 14 43 14s22-18 43-10c27 10 34 47 18 79z" fill="#d7a66b" stroke="#9d7046" stroke-width="2"/>
+              <path d="M77 67q-13 21-5 40M111 58q-12 22-5 43M146 62q-13 20-6 40" fill="none" stroke="#f7dfb8" stroke-width="7" stroke-linecap="round"/>
+              <path d="M47 123q61 13 133 0" fill="none" stroke="#b7804c" stroke-width="2"/>
+            </svg>
+            <span class="photo-label">Product photo coming soon</span>
+          </div>
+          <div class="product-info">
+            <h3>Breads & baked treats</h3>
+            <p>Everyday baked goods to bring home or share with friends.</p>
+            <div class="product-bottom"><span class="price-note">Ask for prices</span><a class="small-order" href="https://web.facebook.com/LoulensBakeshop/" target="_blank" rel="noopener noreferrer">Ask about treats ↗</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="category-band" id="collections">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><span class="eyebrow">Made for your kind of day</span><h2>Something for every moment.</h2></div>
+          <p>Looking for a treat or planning a celebration? Tell us what you have in mind and we'll help you check what's available.</p>
+        </div>
+        <div class="category-list">
+          <a class="category-item" href="https://web.facebook.com/LoulensBakeshop/" target="_blank" rel="noopener noreferrer"><span>01 / Celebrate</span><strong>Celebration cakes ↗</strong></a>
+          <a class="category-item" href="https://web.facebook.com/LoulensBakeshop/" target="_blank" rel="noopener noreferrer"><span>02 / Share</span><strong>Party treats ↗</strong></a>
+          <a class="category-item" href="https://web.facebook.com/LoulensBakeshop/" target="_blank" rel="noopener noreferrer"><span>03 / Enjoy</span><strong>Everyday sweets ↗</strong></a>
+          <a class="category-item" href="https://web.facebook.com/LoulensBakeshop/" target="_blank" rel="noopener noreferrer"><span>04 / Personalize</span><strong>Custom requests ↗</strong></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="about">
+      <div class="about-grid">
+        <div class="about-panel">
+          <div class="about-seal">A little<br>sweetness<br>from Loulens</div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">A neighborhood bakeshop</span>
+          <h2>Sweet treats for the moments you remember.</h2>
+          <p>Loulens Bakeshop is based in Brgy. Damilag, Manolo Fortich. Whether you're planning a celebration or looking for something to enjoy at home, get in touch to ask about the cakes and baked goods available.</p>
+          <p>Have a design or occasion in mind? Send a message and share the details of your order.</p>
+          <a class="button" href="https://web.facebook.com/LoulensBakeshop/" target="_blank" rel="noopener noreferrer">Talk to Loulens <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-section">
+      <div class="wrap order-panel">
+        <div>
+          <h2>Your next sweet moment starts with a message.</h2>
+          <p>Ask about available products, prices, custom cake requests, and delivery to your area. The Loulens team can confirm the details with you.</p>
+        </div>
+        <a class="button" href="https://web.facebook.com/LoulensBakeshop/" target="_blank" rel="noopener noreferrer">Message on Facebook <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="contact">
+      <div class="contact-grid">
+        <div>
+          <span class="eyebrow">Come say hello</span>
+          <h2>Find Loulens.</h2>
+          <p>Have a question or want to place an order? Reach out through Facebook, phone, or email.</p>
+          <div class="contact-details">
+            <div class="contact-row">
+              <span class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 5-9 12-9 12S3 15 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <div><strong>Address</strong><a href="https://www.bing.com/maps/default.aspx?v=2&amp;pc=FACEBK&amp;mid=8100&amp;where1=8.3525855214525%2C%20124.81298580574&amp;FORM=FBKPL1&amp;name=Brgy.%20Damilag%2C%20Manolo%20Fortich%2C%20Philippines%2C%208703" target="_blank" rel="noopener noreferrer">Brgy. Damilag, Manolo Fortich, Philippines, 8703</a></div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 1.7L7.2 10a16 16 0 0 0 6 6l1.8-1.8a2 2 0 0 1 1.7-.6l2.8.5a2 2 0 0 1 1.7 2Z"/></svg></span>
+              <div><strong>Phone</strong><a href="tel:+639263517159">0926 351 7159</a></div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+              <div><strong>Email</strong><a href="mailto:loulens@yahoo.com">loulens@yahoo.com</a></div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span>
+              <div><strong>Facebook</strong><a href="https://web.facebook.com/LoulensBakeshop/" target="_blank" rel="noopener noreferrer">Loulens Bakeshop</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="map-card">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/><path d="M12 8a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg>
+          <strong>Visit us in Damilag</strong>
+          <span>Brgy. Damilag, Manolo Fortich, Bukidnon</span>
+          <a class="text-link" href="https://www.bing.com/maps/default.aspx?v=2&amp;pc=FACEBK&amp;mid=8100&amp;where1=8.3525855214525%2C%20124.81298580574&amp;FORM=FBKPL1&amp;name=Brgy.%20Damilag%2C%20Manolo%20Fortich%2C%20Philippines%2C%208703" target="_blank" rel="noopener noreferrer">Open map <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark">L</span>
+        <span><span class="brand-name">Loulens</span><span class="brand-caption">Bakeshop</span></span>
+      </a>
+      <div class="footer-copy">© <span id="year">2026</span> Loulens Bakeshop. All rights reserved.<br>Brgy. Damilag, Manolo Fortich, Bukidnon</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector("#navLinks");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+      });
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
