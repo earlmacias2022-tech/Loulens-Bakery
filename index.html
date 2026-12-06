@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover the warm, comforting world of Loulens Bakeshop.">
+  <meta name="theme-color" content="#f8f3eb">
+  <title>Loulens Bakeshop — A Little Something Sweet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">A little sweetness makes every day better.</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Loulens Bakeshop home">
+      <span class="brand-mark">L</span>
+      <span>loulens <small>BAKESHOP</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav">
+      <a href="#home">Home</a>
+      <a href="#favorites">Our favorites</a>
+      <a href="#story">Our story</a>
+      <a href="#visit">Visit us</a>
+      <a class="nav-cta" href="#visit">Get in touch <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> FRESHLY BAKED, ALWAYS HEARTFELT</p>
+        <h1>A little something<br><em>sweet</em> for your day.</h1>
+        <p class="hero-description">Good days start with good things. Find your next favorite treat at Loulens Bakeshop.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#favorites">Explore our treats <span>↗</span></a>
+          <a class="text-link" href="#story">Get to know us <span>↓</span></a>
+        </div>
+        <div class="hero-note"><span class="note-star">✳</span><span>Made for sharing.<br><strong>Meant to be savored.</strong></span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image"></div>
+        <div class="image-stamp"><span>BAKED WITH</span><strong>♥</strong><span>A LITTLE LOVE</span></div>
+        <span class="visual-caption">THE ART OF EVERYDAY INDULGENCE</span>
+      </div>
+    </section>
+
+    <section class="intro-strip">
+      <span>FRESH FROM THE OVEN</span><i>✳</i><span>MADE FOR YOUR MOMENTS</span><i>✳</i><span>A LITTLE JOY IN EVERY BITE</span>
+    </section>
+
+    <section class="favorites section-wrap" id="favorites">
+      <div class="section-heading">
+        <div><p class="eyebrow">A FEW CROWD PLEASERS</p><h2>Something to <em>love.</em></h2></div>
+        <p>From slow mornings to little celebrations, there's always room for a sweet moment.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-photo photo-one"><span class="product-number">01</span></div>
+          <div class="product-info"><div><h3>Freshly baked</h3><p>Everyday bakery favorites</p></div><span class="product-arrow">↗</span></div>
+        </article>
+        <article class="product-card product-offset">
+          <div class="product-photo photo-two"><span class="product-number">02</span></div>
+          <div class="product-info"><div><h3>Sweet treats</h3><p>A little something special</p></div><span class="product-arrow">↗</span></div>
+        </article>
+        <article class="product-card">
+          <div class="product-photo photo-three"><span class="product-number">03</span></div>
+          <div class="product-info"><div><h3>Made to celebrate</h3><p>For moments worth sharing</p></div><span class="product-arrow">↗</span></div>
+        </article>
+      </div>
+      <p class="catalog-note">A taste of what we love to make. Ask us about today's available selection.</p>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-photo"></div>
+      <div class="story-copy">
+        <p class="eyebrow">A WARM WELCOME FROM LOULENS</p>
+        <h2>More than a treat.<br><em>A little feeling.</em></h2>
+        <p>We believe the simplest moments can be the sweetest. Loulens Bakeshop is a place for comforting flavors, thoughtful details, and treats that bring people together.</p>
+        <p>Whether it's a quiet afternoon pick-me-up or something to share with the people you love, we're happy to be part of your day.</p>
+        <a class="text-link dark-link" href="#visit">Come say hello <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="visit section-wrap" id="visit">
+      <div class="visit-copy">
+        <p class="eyebrow">YOUR NEXT SWEET STOP</p>
+        <h2>Let's make your<br>day a little <em>sweeter.</em></h2>
+        <p>Have a question or want to ask about our treats? We'd love to hear from you.</p>
+        <a class="button button-dark" href="mailto:hello@loulensbakeshop.com">Get in touch <span>↗</span></a>
+        <small class="contact-note">Replace this sample email with the bakeshop's official contact details.</small>
+      </div>
+      <div class="visit-card">
+        <span class="visit-icon">✳</span>
+        <p>LOULENS BAKESHOP</p>
+        <h3>A sweet little<br>corner for everyone.</h3>
+        <span class="visit-line"></span>
+        <a href="#home">Back to the top ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">L</span><span>loulens <small>BAKESHOP</small></span></a>
+    <p>A little sweetness goes a long way.</p>
+    <span>© <span id="year"></span> Loulens Bakeshop</span>
+  </footer>
+</body>
+</html>
